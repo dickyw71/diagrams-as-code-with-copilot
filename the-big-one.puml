@@ -1,0 +1,51 @@
+@startuml PlantUML simplified metabolic map
+' The Big One - PlantUML simplified metabolic map
+skinparam handwritten true
+
+package "Glycolysis & Gluconeogenesis" #FDE0C3 {
+  [Glucose] --> [G6P]
+  [G6P] --> [F6P]
+  [F6P] --> [F1,6BP]
+  [F1,6BP] --> [GAP]
+  [GAP] --> [Pyruvate]
+}
+
+package "Pentose Phosphate Pathway" #E6F5D0 {
+  [G6P] --> [R5P]
+  [R5P] --> [PRPP]
+}
+
+package "TCA Cycle" #F8D7DA {
+  [Pyruvate] --> [Acetyl_CoA]
+  [Acetyl_CoA] --> [Citrate]
+  [Citrate] --> [Isocitrate]
+  [Isocitrate] --> [a_KG]
+  [a_KG] --> [Succinate]
+  [Succinate] --> [Fumarate]
+  [Fumarate] --> [Malate]
+  [Malate] --> [OAA]
+  [OAA] --> [Citrate]
+}
+
+package "Lipid synthesis" #FFF3B0 {
+  [Acetyl_CoA] --> [Malonyl_CoA]
+  [Malonyl_CoA] --> [Fatty_acids]
+}
+
+package "Amino acids" #E7EEF8 {
+  [OAA] --> [Aspartate]
+  [a_KG] --> [Glutamate]
+}
+
+package "Nucleotides" #F3E5F5 {
+  [PRPP] --> [Purines]
+  [PRPP] --> [Pyrimidines]
+}
+
+' Cross connections
+[Pyruvate] -down-> [Acetyl_CoA]
+[G6P] -right-> [R5P]
+[OAA] -right-> [Aspartate]
+[PRPP] -right-> [Purines]
+
+@enduml
